@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MIDI Transformation Engine</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <p class="eyebrow">Material Development Engine</p>
+        <h1>MIDI Transformation Engine</h1>
+        <p class="hero-copy">
+          Keep the idea. Change the form. Upload a MIDI sketch, apply a
+          musically meaningful transformation, and download the result.
+        </p>
+      </header>
+
+      <main class="workspace">
+        <section class="panel controls-panel">
+          <h2>Transform</h2>
+          <form id="transform-form">
+            <label class="field">
+              <span>MIDI File</span>
+              <input id="midi-file" name="midi_file" type="file" accept=".mid,.midi" required />
+            </label>
+
+            <label class="field">
+              <span>Transformation</span>
+              <select id="transformation" name="transformation"></select>
+            </label>
+
+            <label class="field">
+              <span>Bars Per Group</span>
+              <input id="bars-per-group" name="bars_per_group" type="number" min="1" max="16" value="2" />
+            </label>
+
+            <label class="field">
+              <span>Beats Per Bar</span>
+              <input id="beats-per-bar" name="beats_per_bar" type="number" min="1" max="12" value="4" />
+            </label>
+
+            <label class="field">
+              <span>Voice Count</span>
+              <input id="voice-count" name="voice_count" type="number" min="2" max="8" value="4" />
+            </label>
+
+            <label class="field">
+              <span>Duplicate Window (ticks)</span>
+              <input
+                id="dedupe-window-ticks"
+                name="dedupe_window_ticks"
+                type="number"
+                min="0"
+                max="960"
+                value="30"
+              />
+            </label>
+
+            <button class="primary-button" type="submit">Apply Transformation</button>
+          </form>
+        </section>
+
+        <section class="panel output-panel">
+          <h2>Result</h2>
+          <p id="transformation-description" class="description">
+            Select a transformation to see what it does.
+          </p>
+
+          <div class="status-card" id="status-card">
+            <p id="status-label">Waiting for a MIDI file.</p>
+          </div>
+
+          <a id="download-link" class="download-link hidden" download>
+            Download Transformed MIDI
+          </a>
+
+          <div class="visualizer-block">
+            <div class="visualizer-header">
+              <div>
+                <h3>MIDI Overview</h3>
+                <p class="description visualizer-copy">
+                  Piano-roll preview and file metadata for the currently loaded MIDI.
+                </p>
+              </div>
+            </div>
+
+            <div id="metadata-grid" class="metadata-grid">
+              <div class="metadata-empty">Load a MIDI file to inspect tempo, meter, instruments, and note density.</div>
+            </div>
+
+            <div class="instrument-panel">
+              <h3>Instruments</h3>
+              <div id="instrument-list" class="instrument-list">
+                <div class="metadata-empty">No instruments loaded yet.</div>
+              </div>
+            </div>
+
+            <div class="piano-roll-shell">
+              <div class="piano-roll-topbar">
+                <div class="timeline-corner">Pitch</div>
+                <canvas id="timeline-canvas" height="40"></canvas>
+              </div>
+              <div class="piano-roll-body">
+                <canvas id="keyboard-canvas" width="72"></canvas>
+                <div class="piano-roll-scroll">
+                  <canvas id="piano-roll-canvas"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="notes">
+            <h3>MVP Included</h3>
+            <ul>
+              <li>Arpeggio to chord collapse</li>
+              <li>Bar grouping into block chords</li>
+              <li>Sustain to bar length</li>
+              <li>Duplicate pitch cleanup</li>
+              <li>Voice splitting by register</li>
+            </ul>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+  </html>
